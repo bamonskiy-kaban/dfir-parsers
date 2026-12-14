@@ -9,14 +9,14 @@ EXCLUDE_KEYS = (
 )
 
 
-def get_target_info(target_path: Path, log_path: Path | None = None) -> None:
+def get_target_info(target_path: Path, log_dir: Path | None = None) -> None:
     from dissect.target import Target
     from flow.record import JsonRecordPacker
 
-    if log_path is None:
-        log_path = Path.cwd() / "dfir_logs" / "target_info.log"
+    log_path = Path.cwd() / "dfir_logs" / "target_info.log" if not log_dir else log_dir / "target_info.log"
+    log_path.parent.mkdir(parents=True, exist_ok=True)
 
-    output = Path("target_info.jsonl")
+    output = Path.cwd() / Path("target_info.jsonl")
     packer = JsonRecordPacker()
 
     with log_path.open("w", encoding="utf-8") as log:
@@ -36,14 +36,14 @@ def get_target_info(target_path: Path, log_path: Path | None = None) -> None:
 
             def records(generator):
                 result = []
-                for record in generator:
+                for record in generator():
                     packed = packer.pack_obj(record)
                     result.append({key: value for key, value in packed.items() if key not in EXCLUDE_KEYS})
                 return result
 
             base = {"os": os_name}
             fields = [
-                "hsotname", "domain", "architecture",
+                "hostname", "domain", "architecture",
                 "version", "timezone", "ips", "language"
             ]
 

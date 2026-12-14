@@ -47,3 +47,8 @@ PARSERS = {
     "bashhistory": create_dissect_parser("bashhistory"),
     "wget": create_dissect_parser("wget"),
 }
+
+# TODO: evtx carving
+EXTENDED_PARSERS = {
+    **PARSERS
+}

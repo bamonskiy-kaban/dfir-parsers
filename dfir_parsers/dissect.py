@@ -36,9 +36,7 @@ def _json_default(value):
 
 def encoded_field(kind):
     if kind.endswith("[]") or kind == "stringlist":
-        inner = "string" if kind == "stringlist" else kind[:-2]
-        dtype, convert = encoded_field(inner)
-        return pa.list_(dtype), lambda items: [convert(v) if v is not None else None for v in items]
+        return pa.string(), utf8
     if kind in {"record", "dynamic", "dictlist", "digest", "command"}:
         return pa.string(), lambda v: json_text(v, default=_json_default)
     if kind in {"net.tcp.Port", "net.udp.Port", "uint16"}:
@@ -46,7 +44,7 @@ def encoded_field(kind):
     if kind in {"uint32", "unix_file_mode"}:
         return pa.uint32(), int
     if kind in {"varint", "filesize"}:
-        return pa.decimal128(38, 0), int
+        return pa.string(), utf8
     if kind == "datetime":
         return UTC_TIME, lambda v: v
     if kind == "boolean":
