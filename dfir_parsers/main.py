@@ -1,9 +1,9 @@
 import argparse
 from pathlib import Path
 
-from config import PARSERS
+from dfir_parsers.config import PARSERS
 from info import get_target_info
-from execution import run_parser, run_parsers
+from dfir_parsers.execution import run_parser, run_parsers
 
 LOGS_DIR = Path.cwd() / Path("dfir_logs")
 
