@@ -1,9 +1,9 @@
 import argparse
 from pathlib import Path
 
-from dfir_parsers.config import PARSERS
-from info import get_target_info
-from dfir_parsers.execution import run_parser, run_parsers
+from .config import PARSERS
+from .execution import run_parser, run_parsers
+from .info import get_target_info
 
 LOGS_DIR = Path.cwd() / Path("dfir_logs")
 
@@ -30,6 +30,7 @@ def main(argv: list[str] | None = None) -> int:
             run_parsers(parser_names, args.target, args.output, log_dir=LOGS_DIR)
         elif args.command == "run":
             run_parser(args.parser, args.target, args.output, log_dir=LOGS_DIR)
+        return 0
     except Exception as e:
         print(e)
         return 1

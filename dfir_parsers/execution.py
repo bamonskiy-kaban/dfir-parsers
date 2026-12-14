@@ -9,7 +9,7 @@ from pathlib import Path
 from time import perf_counter
 from uuid import uuid4
 
-from dfir_parsers.config import EXTENDED_PARSERS
+from .config import EXTENDED_PARSERS
 
 
 def run_parser(parser_name, target_root, output, log_dir: Path | None = None) -> dict:

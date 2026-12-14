@@ -19,4 +19,4 @@ dependencies = [
 packages = ["dfir_parsers"]
 
 [project.scripts]
-dfir = "dfir_parsers:main"
+dfir = "dfir_parsers.main:main"

@@ -1,4 +1,7 @@
-from dfir_parsers import EvtxParser, BodyfileParser, MftParser, UsnParser, create_dissect_parser
+from .evtx import EvtxParser
+from .bodyfile import  BodyfileParser
+from .ntfs import MftParser, UsnParser
+from .dissect import create_dissect_parser
 
 PARSERS = {
     "mft": MftParser,
