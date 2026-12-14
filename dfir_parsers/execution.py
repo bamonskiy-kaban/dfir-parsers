@@ -12,9 +12,9 @@ from uuid import uuid4
 from .config import EXTENDED_PARSERS
 
 
-def run_parser(parser_name, target_root, output, log_dir: Path | None = None) -> dict:
+def run_parser(parser_name, target_root, output, log_path: Path | None = None) -> dict:
     log_name = f"{parser_name}_{uuid4().hex}.log"
-    log_path = Path.cwd() / "dfir_logs" / log_name if not log_dir else log_dir / log_name
+    log_path = Path.cwd() / "dfir_logs" / log_name if not log_path else log_path
 
     log_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -65,7 +65,6 @@ def run_parser(parser_name, target_root, output, log_dir: Path | None = None) ->
 def run_parsers(parser_names: list[str], target_root, output, log_dir: Path | None = None, max_workers: int = 8) -> Path:
     cwd = Path.cwd()
     logs = cwd / "dfir_logs" if not log_dir else log_dir
-    logs.mkdir(exist_ok=True)
 
     run_id = uuid4().hex[:12]
     report = cwd / f"dfir_summary_{run_id}.csv"
@@ -79,7 +78,7 @@ def run_parsers(parser_names: list[str], target_root, output, log_dir: Path | No
         for i, name in enumerate(parser_names, 1):
             path = logs / f"{run_id}_{i:03d}_{name}.log"
 
-            future = pool.submit(run_parser, name, target_root, output, log_dir=path)
+            future = pool.submit(run_parser, name, target_root, output, log_path=path)
             jobs.append((name, target_root, path, future))
 
     with report.open("x", encoding="utf-8", newline="") as stream:
