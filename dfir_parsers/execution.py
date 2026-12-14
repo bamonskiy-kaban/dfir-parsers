@@ -58,7 +58,6 @@ def run_parser(parser_name, target_root, output, log_path: Path) -> dict:
 
 
 def run_parsers(parser_names: list[str], target_root, output, log_dir: Path, max_workers: int = 8) -> Path:
-    log_dir.mkdir(exist_ok=True)
     run_id = uuid4().hex[:12]
     report = Path.cwd() / f"dfir_summary_{run_id}.csv"
     jobs = []

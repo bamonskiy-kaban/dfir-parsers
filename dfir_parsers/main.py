@@ -24,6 +24,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
+        LOGS_DIR.mkdir(exist_ok=True)
         if args.command == "init":
             get_target_info(args.target, LOGS_DIR)
         elif args.command == "triage":
