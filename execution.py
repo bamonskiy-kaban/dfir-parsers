@@ -9,7 +9,7 @@ from pathlib import Path
 from time import perf_counter
 from uuid import uuid4
 
-from config import PARSERS
+from config import EXTENDED_PARSERS
 
 
 def run_parser(parser_name, target_root, output, log_dir: Path | None = None) -> dict:
@@ -37,7 +37,7 @@ def run_parser(parser_name, target_root, output, log_dir: Path | None = None) ->
                 start = perf_counter()
 
                 try:
-                    parser_type = PARSERS[parser_name]
+                    parser_type = EXTENDED_PARSERS[parser_name]
                     parser = parser_type(target_root, output)
                     files = parser.parse()
                     status = "ok"

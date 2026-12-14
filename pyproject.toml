@@ -18,3 +18,5 @@ dependencies = [
 [tool.setuptools]
 packages = ["dfir_parsers"]
 
+[project.scripts]
+dfir = "dfir_parsers:main"

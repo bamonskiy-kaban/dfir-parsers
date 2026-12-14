@@ -14,12 +14,20 @@ from .common import FileParser, UTC_TIME
 
 EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
 TIME_NAMES = ("atime", "mtime", "ctime", "crtime")
-BODY_SCHEMA = pa.schema([
-    ("name", pa.string()), ("inode", pa.string()), ("mode", pa.string()), ("uid", pa.int64()),
-    ("gid", pa.int64()), ("size", pa.int64()), ("md5", pa.string()),
-    *((name, UTC_TIME) for name in TIME_NAMES), ("source_file", pa.string()), ("line_number", pa.uint64()),
-])
 
+BODY_SCHEMA = pa.schema([
+    ("ts", UTC_TIME),
+    ("ts_description", pa.string()),
+    ("name", pa.string()),
+    ("inode", pa.string()),
+    ("mode", pa.string()),
+    ("uid", pa.int64()),
+    ("gid", pa.int64()),
+    ("size", pa.int64()),
+    ("md5", pa.string()),
+    ("source_file", pa.string()),
+    ("line_number", pa.uint64()),
+])
 
 def _unix_time(text):
     if text in ("", "-", "0"):
@@ -62,8 +70,11 @@ class BodyfileParser(FileParser):
                            "source_file": source, "line_number": number}
                     for key, value in (("uid", uid), ("gid", gid), ("size", size)):
                         row[key] = None if value in ("", "-") else int(value)
-                    row.update((key, _unix_time(value)) for key, value in zip(TIME_NAMES, times))
+                    timestamps = [_unix_time(value) for value in times]
                 except (ValueError, InvalidOperation, OverflowError) as error:
                     raise ValueError(f"{source}:{number}: {error}") from error
-                yield row
+
+                for label, ts in zip(TIME_NAMES, timestamps, strict=True):
+                    ts = ts if ts is not None else EPOCH
+                    yield {"ts": ts, "ts_description": label, **row}
 
