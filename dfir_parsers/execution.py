@@ -12,12 +12,7 @@ from uuid import uuid4
 from .config import EXTENDED_PARSERS
 
 
-def run_parser(parser_name, target_root, output, log_path: Path | None = None) -> dict:
-    log_name = f"{parser_name}_{uuid4().hex}.log"
-    log_path = Path.cwd() / "dfir_logs" / log_name if not log_path else log_path
-
-    log_path.parent.mkdir(parents=True, exist_ok=True)
-
+def run_parser(parser_name, target_root, output, log_path: Path) -> dict:
     with log_path.open(
             "x", encoding="utf-8", errors="backslashreplace", buffering=1
     ) as log:
@@ -62,12 +57,10 @@ def run_parser(parser_name, target_root, output, log_path: Path | None = None) -
     }
 
 
-def run_parsers(parser_names: list[str], target_root, output, log_dir: Path | None = None, max_workers: int = 8) -> Path:
-    cwd = Path.cwd()
-    logs = cwd / "dfir_logs" if not log_dir else log_dir
-
+def run_parsers(parser_names: list[str], target_root, output, log_dir: Path, max_workers: int = 8) -> Path:
+    log_dir.mkdir(exist_ok=True)
     run_id = uuid4().hex[:12]
-    report = cwd / f"dfir_summary_{run_id}.csv"
+    report = Path.cwd() / f"dfir_summary_{run_id}.csv"
     jobs = []
 
     with ProcessPoolExecutor(
@@ -76,9 +69,9 @@ def run_parsers(parser_names: list[str], target_root, output, log_dir: Path | No
             max_tasks_per_child=1
     ) as pool:
         for i, name in enumerate(parser_names, 1):
-            path = logs / f"{run_id}_{i:03d}_{name}.log"
+            path = log_dir / f"{run_id}_{i:03d}_{name}.log"
 
-            future = pool.submit(run_parser, name, target_root, output, log_path=path)
+            future = pool.submit(run_parser, name, target_root, output, path)
             jobs.append((name, target_root, path, future))
 
     with report.open("x", encoding="utf-8", newline="") as stream:
