@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import warnings
 from datetime import datetime
 
 import pyarrow as pa
@@ -204,7 +205,8 @@ class EvtxParser(FileParser):
                 if row is not None:
                     yield row
         except Exception as error:
-            error.add_note(f"EVTX source: {source}")
-            raise RuntimeWarning(error)
+            warnings.warn(str(error), RuntimeWarning)
+            yield None
+            return
 
 

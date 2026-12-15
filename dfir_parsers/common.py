@@ -166,7 +166,8 @@ def write_file(path, schema, rows):
         writer = BatchWriter(stage, schema)
         try:
             for row in rows:
-                writer.add(row)
+                if row:
+                    writer.add(row)
         except BaseException:
             writer.abort()
             raise
