@@ -205,6 +205,6 @@ class EvtxParser(FileParser):
                     yield row
         except Exception as error:
             error.add_note(f"EVTX source: {source}")
-            raise
+            raise RuntimeWarning(error)
 
 
