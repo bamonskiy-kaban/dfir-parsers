@@ -205,6 +205,7 @@ class EvtxParser(FileParser):
                 if row is not None:
                     yield row
         except Exception as error:
+            error.add_note(f"Target: {str(path)}")
             warnings.warn(str(error), RuntimeWarning)
             yield None
             return
