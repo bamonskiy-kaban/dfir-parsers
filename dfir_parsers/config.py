@@ -16,6 +16,7 @@ PARSERS = {
     "cim": create_dissect_parser("cim"),
     "regf": create_dissect_parser("regf"),
     "sam": create_dissect_parser("sam"),
+    "sru": create_dissect_parser("sru"),
     "applications": create_dissect_parser("applications"),
     "clsid": create_dissect_parser("clsid"),
     "recyclebin": create_dissect_parser("recyclebin"),
