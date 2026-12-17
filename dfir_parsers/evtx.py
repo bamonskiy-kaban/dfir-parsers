@@ -30,7 +30,7 @@ EVENT_SCHEMA = pa.schema([
     *((name, dtype) for name, dtype in INTEGER_FIELDS.items() if name != "EventID"),
     ("EventData", pa.string()), ("UserData", pa.string()), ("recovered", pa.bool_()),
     ("source_file", pa.string()), ("header_record_id", pa.uint64()), ("header_timestamp", pa.string()),
-    ("SystemExtra", pa.json_()), ("EventExtra", pa.json_()),
+    ("SystemExtra", pa.string()), ("EventExtra", pa.string()),
 ])
 
 ATTRIBUTE_KEYS = ("#attributes", "#attribute")
